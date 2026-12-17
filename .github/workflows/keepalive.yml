@@ -1,0 +1,18 @@
+name: keepalive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render health endpoint
+        run: |
+          code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 60 https://turkishresidence.onrender.com/api/health || echo 000)
+          echo "health http=$code"
